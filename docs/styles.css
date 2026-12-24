@@ -30,7 +30,7 @@
   --aurora-1: light-dark(rgba(16, 185, 129, 0.22), rgba(16, 185, 129, 0.24));
   --aurora-2: light-dark(rgba(56, 189, 248, 0.20), rgba(56, 189, 248, 0.20));
   --aurora-3: light-dark(rgba(245, 158, 11, 0.14), rgba(168, 85, 247, 0.16));
-  --hero-grid-line: light-dark(rgba(23, 23, 23, 0.045), rgba(255, 255, 255, 0.045));
+  --hero-dot-color: light-dark(rgba(23, 23, 23, 0.11), rgba(255, 255, 255, 0.10));
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
@@ -272,12 +272,10 @@ kbd {
 .hero-grid-overlay {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(to right, var(--hero-grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--hero-grid-line) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 75% 80% at 50% 30%, #000 20%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 30%, #000 20%, transparent 80%);
+  background-image: radial-gradient(circle, var(--hero-dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 75% at 50% 35%, #000 10%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 75% at 50% 35%, #000 10%, transparent 78%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
