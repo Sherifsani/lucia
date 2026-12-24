@@ -1,0 +1,15 @@
+services:
+  lucia:
+    build: .
+    container_name: lucia-whatsapp-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    # Keep stdin/tty open on first run if you want to view the QR code via `docker compose logs -f`
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
