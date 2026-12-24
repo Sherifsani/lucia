@@ -1,6 +1,6 @@
 .env
 data/
-lucia
+/lucia
 *.db
 *.db-shm
 *.db-wal
