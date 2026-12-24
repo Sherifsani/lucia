@@ -26,8 +26,11 @@
   --pastel-red-bg: light-dark(#fdebeb, #2c1a1a);
   --pastel-red-text: light-dark(#9a2f2d, #ea9492);
 
-  --bubble-user: light-dark(#f2f1ec, #252522);
-  --bubble-bot: light-dark(#ffffff, #1c1c1a);
+  /* Hero aurora tokens calibrated per color scheme */
+  --aurora-1: light-dark(rgba(16, 185, 129, 0.22), rgba(16, 185, 129, 0.24));
+  --aurora-2: light-dark(rgba(56, 189, 248, 0.20), rgba(56, 189, 248, 0.20));
+  --aurora-3: light-dark(rgba(245, 158, 11, 0.14), rgba(168, 85, 247, 0.16));
+  --hero-grid-line: light-dark(rgba(23, 23, 23, 0.045), rgba(255, 255, 255, 0.045));
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', sans-serif;
   --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, monospace;
@@ -220,17 +223,93 @@ kbd {
 :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-dark { display: inline-flex; }
 :root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon-light { display: none; }
 
-/* Hero */
+/* Hero with Ambient Aurora */
 .hero {
-  padding: 72px 0 88px;
+  position: relative;
+  overflow: hidden;
+  padding: 96px 0 104px;
   border-bottom: 1px solid var(--border);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 56px;
-  align-items: center;
+.hero-aurora {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  will-change: transform;
+}
+
+.aurora-orb-1 {
+  width: 520px;
+  height: 420px;
+  top: -160px;
+  right: 8%;
+  background: radial-gradient(circle, var(--aurora-1) 0%, transparent 70%);
+}
+
+.aurora-orb-2 {
+  width: 460px;
+  height: 380px;
+  top: -80px;
+  right: 32%;
+  background: radial-gradient(circle, var(--aurora-2) 0%, transparent 70%);
+}
+
+.aurora-orb-3 {
+  width: 420px;
+  height: 360px;
+  bottom: -180px;
+  left: 12%;
+  background: radial-gradient(circle, var(--aurora-3) 0%, transparent 70%);
+}
+
+.hero-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--hero-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--hero-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 75% 80% at 50% 30%, #000 20%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 80% at 50% 30%, #000 20%, transparent 80%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .aurora-orb-1 {
+    animation: auroraDriftA 22s ease-in-out infinite alternate;
+  }
+  .aurora-orb-2 {
+    animation: auroraDriftB 26s ease-in-out infinite alternate;
+  }
+  .aurora-orb-3 {
+    animation: auroraDriftC 24s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes auroraDriftA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(-44px, 28px, 0) scale(1.08); }
+}
+
+@keyframes auroraDriftB {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(36px, -22px, 0) scale(1.06); }
+}
+
+@keyframes auroraDriftC {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(42px, -26px, 0) scale(1.05); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
 }
 
 .eyebrow {
@@ -245,18 +324,19 @@ kbd {
 
 h1 {
   margin: 0 0 18px;
-  font-size: clamp(2.15rem, 4.2vw, 3.1rem);
+  max-width: 16ch;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
   font-weight: 700;
-  line-height: 1.08;
+  line-height: 1.06;
   letter-spacing: -0.035em;
 }
 
 .hero-subtext {
-  margin: 0 0 28px;
-  font-size: 16.5px;
+  margin: 0 0 30px;
+  font-size: 17px;
   line-height: 1.6;
   color: var(--text-muted);
-  max-width: 46ch;
+  max-width: 52ch;
 }
 
 .hero-cta {
@@ -299,129 +379,6 @@ h1 {
 
 .btn-ghost:hover {
   border-color: var(--border-strong);
-}
-
-/* Hero Interactive Chat Preview */
-.preview-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-.preview-tab {
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-muted);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
-}
-
-.preview-tab:hover {
-  color: var(--text);
-  border-color: var(--border-strong);
-}
-
-.preview-tab.active {
-  background: var(--btn-bg);
-  border-color: var(--btn-bg);
-  color: var(--btn-text);
-}
-
-.chat-frame {
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  background: var(--surface-subtle);
-  overflow: hidden;
-}
-
-.chat-chrome {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-}
-
-.chrome-dots {
-  display: inline-flex;
-  gap: 6px;
-}
-
-.chrome-dots span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--border-strong);
-}
-
-.chrome-title {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--text);
-}
-
-.chrome-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-subtle);
-}
-
-.chat-body {
-  padding: 18px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-height: 270px;
-}
-
-.chat-msg {
-  max-width: 86%;
-  padding: 10px 13px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border);
-  font-size: 13.5px;
-  line-height: 1.5;
-  white-space: pre-line;
-}
-
-.chat-msg.user {
-  align-self: flex-end;
-  background: var(--bubble-user);
-}
-
-.chat-msg.bot {
-  align-self: flex-start;
-  background: var(--bubble-bot);
-}
-
-.chat-sender {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-bottom: 3px;
-}
-
-.chat-attachment {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  padding: 4px 9px;
-  border-radius: var(--radius-sm);
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--text-muted);
 }
 
 /* Sections */
@@ -1093,10 +1050,9 @@ dialog::backdrop {
   }
 
   .hero {
-    padding: 48px 0 64px;
+    padding: 64px 0 72px;
   }
 
-  .hero-grid,
   .three-col-strip,
   .bento,
   .split-card-grid,

@@ -33,73 +33,7 @@
     }
   });
 
-  // --- 2. Interactive Hero Chat Preview ---
-  const demos = {
-    download: [
-      { role: 'user', sender: 'Maya', text: '/download https://x.com/NASA/status/1892301' },
-      { role: 'bot', sender: 'Lucia', text: 'Sent your video.', attachment: 'launch_highlight.mp4 · 6.4 MB' },
-      { role: 'user', sender: 'Sam', text: '/audio https://youtu.be/jfKfPfyJRdk' },
-      { role: 'bot', sender: 'Lucia', text: 'Extracted the MP3 audio track.', attachment: 'lofi_session.mp3 · 4.1 MB' }
-    ],
-    reminders: [
-      { role: 'user', sender: 'Tunde', text: 'Lucia, remind everyone tomorrow at 9am to pack passports' },
-      { role: 'bot', sender: 'Lucia', text: 'Reminder #4 scheduled for Fri 09:00 (tagging everyone): Pack passports.' },
-      { role: 'user', sender: 'Maya', text: '/alarm check the oven in 15 mins' },
-      { role: 'bot', sender: 'Lucia', text: 'Alarm #5 set for 23:45. I will keep pinging every 2 mins until you send /stop.' }
-    ],
-    split: [
-      { role: 'user', sender: 'Maya', text: '/split I paid $60 for pizza with Maya, Sam, Tunde' },
-      { role: 'bot', sender: 'Lucia', text: 'Recorded expense #1: Maya paid USD 60.00 for pizza (split 3 ways).' },
-      { role: 'user', sender: 'Sam', text: '/balances' },
-      { role: 'bot', sender: 'Lucia', text: 'Current balances:\n- Sam owes Maya USD 20.00\n- Tunde owes Maya USD 20.00' }
-    ],
-    summary: [
-      { role: 'user', sender: 'Tunde', text: '/summary' },
-      { role: 'bot', sender: 'Lucia', text: 'Quick catch-up:\n- Dinner is confirmed for Saturday at 7:30 PM.\n- Maya booked a table for six.\n- Sam is bringing board games afterwards.' }
-    ]
-  };
-
-  const chatBody = document.getElementById('chat-body');
-  const previewTabs = document.querySelectorAll('.preview-tab');
-
-  function renderDemo(key) {
-    const messages = demos[key] ?? demos.download;
-    chatBody.replaceChildren();
-    for (const msg of messages) {
-      const el = document.createElement('div');
-      el.className = `chat-msg ${msg.role}`;
-
-      const sender = document.createElement('span');
-      sender.className = 'chat-sender';
-      sender.textContent = msg.sender;
-      el.appendChild(sender);
-      el.appendChild(document.createTextNode(msg.text));
-
-      if (msg.attachment) {
-        const br = document.createElement('br');
-        const chip = document.createElement('span');
-        chip.className = 'chat-attachment';
-        chip.textContent = msg.attachment;
-        el.append(br, chip);
-      }
-      chatBody.appendChild(el);
-    }
-  }
-
-  previewTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      previewTabs.forEach((t) => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-      renderDemo(tab.dataset.demo);
-    });
-  });
-  renderDemo('download');
-
-  // --- 3. Command Category Filter ---
+  // --- 2. Command Category Filter ---
   const filterBtns = document.querySelectorAll('.filter-btn');
   const cmdRows = document.querySelectorAll('#commands-tbody tr');
 
