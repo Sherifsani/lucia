@@ -1,0 +1,6 @@
+.env
+data/
+lucia
+*.db
+*.db-shm
+*.db-wal
