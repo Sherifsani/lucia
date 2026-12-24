@@ -9,11 +9,11 @@
       document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark';
     } catch (_) {}
   </script>
-  <title>Lucia — WhatsApp Group Assistant Documentation</title>
-  <meta name="description" content="Documentation for Lucia, a lightweight Go WhatsApp group assistant for video/audio downloads, AI reminders & alarms, chat summaries, shared lists, split bills, and birthdays.">
+  <title>Lucia — How to Use Your WhatsApp Group Assistant</title>
+  <meta name="description" content="Everything you can do with Lucia in WhatsApp: video and MP3 downloads, reminders and alarms, chat summaries, shared lists, split bills, and birthdays.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -21,453 +21,413 @@
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   <header class="site-header">
-    <div class="header-inner">
-      <div class="header-left">
-        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-        <a href="#overview" class="brand">
-          <span class="brand-mark" aria-hidden="true">L</span>
-          <span class="brand-name">Lucia</span>
-          <span class="brand-badge">Docs</span>
-        </a>
-      </div>
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Lucia</span>
+      </a>
 
-      <div class="header-right">
-        <button type="button" class="search-trigger" id="open-search-btn" aria-label="Search documentation">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <span>Search docs…</span>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#how-it-works">Basics</a>
+        <a href="#commands">Commands</a>
+        <a href="#features">Guides</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="search-btn" id="open-search-btn" aria-label="Search guide">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+          <span class="search-label">Search</span>
           <kbd>⌘K</kbd>
         </button>
 
-        <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color scheme">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch color theme">
           <span class="theme-icon theme-icon-dark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </span>
           <span class="theme-icon theme-icon-light" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
           </span>
         </button>
       </div>
     </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar" id="sidebar" aria-label="Documentation sections">
-      <nav>
-        <div class="nav-group">
-          <p class="nav-heading">Getting Started</p>
-          <ul>
-            <li><a href="#overview" class="nav-link active">Overview</a></li>
-            <li><a href="#live-examples" class="nav-link">Interactive Examples</a></li>
-            <li><a href="#commands" class="nav-link">Command Reference</a></li>
-          </ul>
-        </div>
-        <div class="nav-group">
-          <p class="nav-heading">Features</p>
-          <ul>
-            <li><a href="#media" class="nav-link">Video &amp; Audio Downloads</a></li>
-            <li><a href="#reminders" class="nav-link">Reminders &amp; Alarms</a></li>
-            <li><a href="#summary" class="nav-link">Catch-Up &amp; Tag-All</a></li>
-            <li><a href="#lists-bills" class="nav-link">Lists &amp; Split Bills</a></li>
-            <li><a href="#birthdays" class="nav-link">Birthday Tracker</a></li>
-          </ul>
-        </div>
-        <div class="nav-group">
-          <p class="nav-heading">Self-Hosting</p>
-          <ul>
-            <li><a href="#deploy" class="nav-link">VPS &amp; Docker Setup</a></li>
-            <li><a href="#configuration" class="nav-link">Environment Variables</a></li>
-            <li><a href="#architecture" class="nav-link">Architecture &amp; AI Providers</a></li>
-          </ul>
-        </div>
-      </nav>
-    </aside>
-
-    <main id="main-content" class="content">
-      <!-- Overview -->
-      <section id="overview" class="doc-section hero-section">
-        <p class="eyebrow">WhatsApp Group Assistant · Go + Claude</p>
-        <h1>Meet Lucia</h1>
-        <p class="lead">
-          A fast, self-hosted WhatsApp group assistant built in Go. Download videos and MP3s from any social link, set natural-language reminders and repeating alarms, summarize missed chats, manage shared lists, and split group expenses—all inside WhatsApp.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#commands" class="btn btn-primary">Explore Commands</a>
-          <a href="#deploy" class="btn btn-secondary">Deploy to a VPS</a>
-        </div>
-
-        <div class="feature-grid">
-          <div class="feature-card">
-            <h3>Video &amp; MP3 Downloads</h3>
-            <p>YouTube, TikTok, X, Facebook, Instagram, and 1,000+ sites via <code>yt-dlp</code> + <code>ffmpeg</code>.</p>
-          </div>
-          <div class="feature-card">
-            <h3>AI Reminders &amp; Alarms</h3>
-            <p>Natural language scheduling, recurring repeats, group-wide mentions, and persistent alarm nudges.</p>
-          </div>
-          <div class="feature-card">
-            <h3>Group Productivity</h3>
-            <p>Bullet-point chat catch-ups, shared lists, exact-cent bill splitting, and 9 AM birthday shoutouts.</p>
-          </div>
-          <div class="feature-card">
-            <h3>Lean &amp; Swappable</h3>
-            <p>Single static Go binary (~25 MB RAM), pure-Go SQLite, and a vendor-neutral AI layer starting with Claude Haiku.</p>
+  <main id="main-content">
+    <!-- Hero: Asymmetric Split -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">WhatsApp Group Guide</p>
+          <h1>Your group assistant, right inside WhatsApp.</h1>
+          <p class="hero-subtext">
+            Download videos and MP3s, schedule reminders and repeating alarms, catch up on missed chats, manage shared lists, and split bills.
+          </p>
+          <div class="hero-cta">
+            <a href="#commands" class="btn btn-primary">Browse commands</a>
+            <a href="#features" class="btn btn-ghost">Read the guide</a>
           </div>
         </div>
-      </section>
 
-      <!-- Interactive WhatsApp Preview -->
-      <section id="live-examples" class="doc-section">
-        <h2>See Lucia in Action</h2>
-        <p>Click a tab below to see how Lucia behaves inside a real WhatsApp group chat.</p>
+        <div class="hero-preview">
+          <div class="preview-tabs" role="tablist" aria-label="Example conversations">
+            <button type="button" class="preview-tab active" role="tab" aria-selected="true" data-demo="download">Downloads</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-demo="reminders">Reminders</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-demo="split">Split bills</button>
+            <button type="button" class="preview-tab" role="tab" aria-selected="false" data-demo="summary">Catch-up</button>
+          </div>
 
-        <div class="demo-tabs" role="tablist" aria-label="Lucia chat demos">
-          <button type="button" class="demo-tab active" role="tab" aria-selected="true" data-demo="download">Downloads</button>
-          <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="reminders">Reminders &amp; Alarms</button>
-          <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="split">Split Bills</button>
-          <button type="button" class="demo-tab" role="tab" aria-selected="false" data-demo="summary">Chat Catch-Up</button>
-        </div>
-
-        <div class="wa-window" id="demo-stage" aria-live="polite">
-          <!-- Populated dynamically by app.js, with default content below -->
-          <div class="wa-header">
-            <div class="wa-avatar">W</div>
-            <div>
-              <div class="wa-title">Weekend Crew</div>
-              <div class="wa-subtitle">Alice, Bob, Charlie, Lucia</div>
+          <div class="chat-frame" aria-live="polite">
+            <div class="chat-chrome">
+              <div class="chrome-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="chrome-title">Weekend Crew · WhatsApp</span>
+              <span class="chrome-meta">4 members</span>
             </div>
+            <div class="chat-body" id="chat-body"></div>
           </div>
-          <div class="wa-messages" id="wa-messages"></div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Command Reference -->
-      <section id="commands" class="doc-section">
-        <h2>Command Reference</h2>
-        <p>
-          Use slash commands for instant actions, or mention <code>@Lucia</code> / reply to her in plain English. Send <code>/help</code> or <code>/help &lt;topic&gt;</code> anytime inside WhatsApp.
-        </p>
+    <!-- How to Talk to Lucia -->
+    <section id="how-it-works" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>Three ways to talk to Lucia</h2>
+          <p>Lucia stays quiet during normal group conversation and only steps in when you call on her.</p>
+        </div>
 
-        <div tabindex="0" role="region" aria-labelledby="cmd-table-caption" class="table-wrapper">
-          <table class="commands-table">
-            <caption id="cmd-table-caption">All Lucia WhatsApp commands</caption>
+        <div class="three-col-strip">
+          <article class="strip-item">
+            <span class="step-num">01</span>
+            <h3>Slash commands</h3>
+            <p>Start a message with a command like <code>/download</code>, <code>/audio</code>, <code>/summary</code>, or <code>/help</code> for an instant action.</p>
+          </article>
+          <article class="strip-item">
+            <span class="step-num">02</span>
+            <h3>Reply to a message</h3>
+            <p>Reply to any pasted link with <code>/download</code> or <code>/audio</code>, or reply directly to Lucia to keep a conversation going.</p>
+          </article>
+          <article class="strip-item">
+            <span class="step-num">03</span>
+            <h3>Mention in plain English</h3>
+            <p>Type <code>@Lucia</code> or start with <code>Lucia, ...</code> to set reminders, track birthdays, split bills, or ask how to use her.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Command Reference -->
+    <section id="commands" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>Command reference</h2>
+          <p>Click any command to copy it straight to your clipboard. Send <code>/help &lt;topic&gt;</code> in WhatsApp for examples on the spot.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filter commands by category">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="media" role="tab" aria-selected="false">Media</button>
+          <button type="button" class="filter-btn" data-filter="reminders" role="tab" aria-selected="false">Reminders &amp; Alarms</button>
+          <button type="button" class="filter-btn" data-filter="group" role="tab" aria-selected="false">Group</button>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="commands-caption" class="table-wrapper">
+          <table class="cmd-table">
+            <caption id="commands-caption">Lucia WhatsApp commands</caption>
             <thead>
               <tr>
                 <th>Command</th>
+                <th>Category</th>
                 <th>What it does</th>
                 <th>Example</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/download ">/download &lt;url&gt;</button></th>
-                <td>Download H.264 MP4 video (alias: <code>/dl</code>). Also works by replying to a link.</td>
+            <tbody id="commands-tbody">
+              <tr data-category="media">
+                <th><button type="button" class="copy-cmd" data-copy="/download ">/download &lt;url&gt;</button></th>
+                <td><span class="tag tag-green">Media</span></td>
+                <td>Download a video as MP4 (alias: <code>/dl</code>). Also works by replying to a link.</td>
                 <td><code>/download https://vm.tiktok.com/...</code></td>
               </tr>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/audio ">/audio &lt;url&gt;</button></th>
+              <tr data-category="media">
+                <th><button type="button" class="copy-cmd" data-copy="/audio ">/audio &lt;url&gt;</button></th>
+                <td><span class="tag tag-green">Media</span></td>
                 <td>Extract and send MP3 audio (alias: <code>/mp3</code>). Also works by replying to a link.</td>
                 <td><code>/audio https://youtu.be/...</code></td>
               </tr>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/remind ">/remind &lt;text&gt;</button></th>
-                <td>Schedule a one-time or recurring reminder. Say "everyone" to tag all members.</td>
+              <tr data-category="reminders">
+                <th><button type="button" class="copy-cmd" data-copy="/remind ">/remind &lt;text&gt;</button></th>
+                <td><span class="tag tag-yellow">Reminders</span></td>
+                <td>Schedule a one-time or recurring reminder. Include "everyone" to tag the whole group.</td>
                 <td><code>/remind check the oven in 20 mins</code></td>
               </tr>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/alarm ">/alarm &lt;text&gt;</button></th>
-                <td>Set an urgent alarm that keeps pinging until dismissed with <code>/stop</code>.</td>
+              <tr data-category="reminders">
+                <th><button type="button" class="copy-cmd" data-copy="/alarm ">/alarm &lt;text&gt;</button></th>
+                <td><span class="tag tag-yellow">Reminders</span></td>
+                <td>Set an urgent alarm that keeps pinging every 2 minutes until dismissed.</td>
                 <td><code>/alarm airport ride tomorrow at 5:30am</code></td>
               </tr>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/reminders">/reminders</button></th>
-                <td>List all active reminders and alarms scheduled in the current chat.</td>
+              <tr data-category="reminders">
+                <th><button type="button" class="copy-cmd" data-copy="/reminders">/reminders</button></th>
+                <td><span class="tag tag-yellow">Reminders</span></td>
+                <td>Show all active reminders and alarms scheduled in this chat.</td>
                 <td><code>/reminders</code></td>
               </tr>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/stop">/stop</button></th>
-                <td>Immediately dismiss any currently ringing alarm.</td>
+              <tr data-category="reminders">
+                <th><button type="button" class="copy-cmd" data-copy="/stop">/stop</button></th>
+                <td><span class="tag tag-yellow">Reminders</span></td>
+                <td>Immediately silence any currently ringing alarm.</td>
                 <td><code>/stop</code></td>
               </tr>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/summary">/summary</button></th>
-                <td>Summarize recent group messages into quick bullet points.</td>
+              <tr data-category="group">
+                <th><button type="button" class="copy-cmd" data-copy="/summary">/summary</button></th>
+                <td><span class="tag tag-blue">Group</span></td>
+                <td>Get a concise bullet-point catch-up of recent group messages.</td>
                 <td><code>/summary Saturday dinner plans</code></td>
               </tr>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/everyone ">/everyone &lt;msg&gt;</button></th>
-                <td>Tag every member in the group with an announcement (alias: <code>/all</code>).</td>
-                <td><code>/everyone Meeting starts in 10 mins!</code></td>
+              <tr data-category="group">
+                <th><button type="button" class="copy-cmd" data-copy="/everyone ">/everyone &lt;msg&gt;</button></th>
+                <td><span class="tag tag-blue">Group</span></td>
+                <td>Tag every member in the group for an announcement (alias: <code>/all</code>).</td>
+                <td><code>/everyone Meeting starts in 10 mins</code></td>
               </tr>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/list">/list</button></th>
-                <td>Add to, view, or complete items on shared group lists (todo, shopping, movies).</td>
+              <tr data-category="group">
+                <th><button type="button" class="copy-cmd" data-copy="/list">/list</button></th>
+                <td><span class="tag tag-blue">Group</span></td>
+                <td>Add to, view, or complete items on shared lists (todo, shopping, movies).</td>
                 <td><code>/list add Milk to shopping</code></td>
               </tr>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/split ">/split &amp; /balances</button></th>
+              <tr data-category="group">
+                <th><button type="button" class="copy-cmd" data-copy="/split ">/split &amp; /balances</button></th>
+                <td><span class="tag tag-blue">Group</span></td>
                 <td>Record shared expenses and see simplified who-owes-whom balances.</td>
-                <td><code>/split I paid $60 for pizza with Alice, Bob</code></td>
+                <td><code>/split I paid $60 for pizza with Maya, Sam</code></td>
               </tr>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/birthdays">/birthdays</button></th>
-                <td>Save or view group birthdays for automatic 9:00 AM shoutouts.</td>
+              <tr data-category="group">
+                <th><button type="button" class="copy-cmd" data-copy="/birthdays">/birthdays</button></th>
+                <td><span class="tag tag-blue">Group</span></td>
+                <td>Save and list birthdays for automatic 9:00 AM shoutouts every year.</td>
                 <td><code>/birthdays add Sarah on March 14</code></td>
               </tr>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/help">/help [topic]</button></th>
-                <td>Show command overview or focused examples (<code>download</code>, <code>reminders</code>, <code>split</code>, <code>list</code>, <code>summary</code>).</td>
+              <tr data-category="group">
+                <th><button type="button" class="copy-cmd" data-copy="/help">/help [topic]</button></th>
+                <td><span class="tag tag-blue">Group</span></td>
+                <td>Show the quick command guide or focused help for a topic.</td>
                 <td><code>/help split</code></td>
               </tr>
-              <tr>
-                <th><button type="button" class="cmd-chip" data-copy="/groupid">/groupid</button></th>
-                <td>Print the current chat's JID for locking down <code>ALLOWED_GROUPS</code>.</td>
-                <td><code>/groupid</code></td>
-              </tr>
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Video & Audio Downloads -->
-      <section id="media" class="doc-section">
-        <h2>Video &amp; Audio Downloads</h2>
-        <p>
-          Lucia wraps <code>yt-dlp</code> and <code>ffmpeg</code> safely (no shell interpolation, SSRF protection, concurrency semaphore, and automatic temp-file cleanup). Downloads never invoke the LLM, so they are instant and free of API token costs.
-        </p>
-        <ul>
-          <li><strong>Status reactions:</strong> Lucia reacts with <code>⏳</code> while downloading, <code>✅</code> on success, and <code>❌</code> on error instead of spamming the chat.</li>
-          <li><strong>Inline compatibility:</strong> Videos prefer H.264 + AAC MP4 so iOS and Android WhatsApp clients play them inline.</li>
-          <li><strong>Size handling:</strong> Media ≤ 16 MB sends inline as a video or playable MP3 track; files between 16 MB and 50 MB automatically fall back to a WhatsApp document.</li>
-          <li><strong>Reply shortcut:</strong> Someone pasted a TikTok or X link earlier? Just reply to their message with <code>/download</code> or <code>/audio</code>.</li>
-        </ul>
-      </section>
+    <!-- Feature Guides: Asymmetrical Bento -->
+    <section id="features" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>Feature guides</h2>
+          <p>Real examples you can paste straight into your group chat.</p>
+        </div>
 
-      <!-- Reminders & Alarms -->
-      <section id="reminders" class="doc-section">
-        <h2>Reminders &amp; Alarms</h2>
-        <p>
-          Lucia injects the current local date, weekday, and timezone into Claude so relative phrasing like <em>"in 25 mins"</em>, <em>"next Friday at 8am"</em>, or <em>"every weekday at 9am"</em> converts cleanly into exact schedules stored in SQLite.
-        </p>
-        <ul>
-          <li><strong>Group-wide reminders:</strong> Say <em>"Lucia, remind everyone tomorrow at 9am to pack passports"</em> to tag every group member when it fires.</li>
-          <li><strong>Recurring schedules:</strong> Supports <code>daily</code>, <code>weekly</code>, and <code>weekdays</code> (Mon–Fri), preserving local wall-clock time across DST changes.</li>
-          <li><strong>Repeating alarms:</strong> Alarms nudge every 2 minutes (up to 3 times by default, configurable) until someone replies <code>/stop</code>.</li>
-          <li><strong>Restart-safe:</strong> Everything is persisted in <code>data/reminders.db</code>; any reminder missed during downtime fires immediately on startup.</li>
-        </ul>
-      </section>
-
-      <!-- Catch-up & Tag-All -->
-      <section id="summary" class="doc-section">
-        <h2>Catch-Up Summaries &amp; Tag-All</h2>
-        <p>
-          Lucia quietly buffers the last 250 non-command text messages per group in <code>data/group.db</code> (auto-pruning older messages). Anyone who was busy can send <code>/summary</code> or ask <em>"Lucia, what did I miss?"</em> to get a concise bullet-point recap.
-        </p>
-        <p>
-          Need everyone's attention? Send <code>/everyone Dinner at 7pm!</code> (or <code>/all</code>) to tag every member of the group in one message.
-        </p>
-      </section>
-
-      <!-- Shared Lists & Split Bills -->
-      <section id="lists-bills" class="doc-section">
-        <h2>Shared Lists &amp; Split Bills</h2>
-        <div class="two-col">
-          <div class="info-card">
-            <h3>Shared Lists</h3>
-            <p>Organize any number of lists per group (<code>todo</code>, <code>shopping</code>, <code>movies</code>, <code>trip</code>).</p>
-            <div class="code-block">
-              <pre><code>/list add Eggs and bread to shopping
-Lucia, add Dune 2 to movies
-/list shopping
-Lucia, mark item #2 done</code></pre>
-              <button type="button" class="copy-btn" aria-label="Copy list examples">Copy</button>
+        <div class="bento">
+          <article id="guide-media" class="bento-card bento-wide">
+            <span class="tag tag-green">Media</span>
+            <h3>Video &amp; MP3 downloads</h3>
+            <p>
+              Paste a link from YouTube, TikTok, X, Facebook, Instagram, or Reddit. Lucia reacts with an hourglass while fetching, a checkmark when delivered, and sends videos up to 16 MB inline (larger files up to 50 MB arrive as a downloadable document).
+            </p>
+            <div class="prompt-list">
+              <div class="prompt-row">
+                <code>/download https://www.tiktok.com/@creator/video/12345</code>
+                <button type="button" class="copy-inline" data-copy="/download https://www.tiktok.com/@creator/video/12345">Copy</button>
+              </div>
+              <div class="prompt-row">
+                <code>/audio https://www.youtube.com/watch?v=jfKfPfyJRdk</code>
+                <button type="button" class="copy-inline" data-copy="/audio https://www.youtube.com/watch?v=jfKfPfyJRdk">Copy</button>
+              </div>
             </div>
-          </div>
-          <div class="info-card">
-            <h3>Split Bills</h3>
-            <p>Record shared expenses in any currency. Net balances and minimal transfers are calculated in pure Go (integer cents) so math is always exact.</p>
-            <div class="code-block">
-              <pre><code>/split I paid $60 for pizza with Alice, Bob, Charlie
-/balances
-Lucia, settle all expenses</code></pre>
-              <button type="button" class="copy-btn" aria-label="Copy split examples">Copy</button>
+            <p class="card-note">Tip: Reply directly to someone else's link with just <code>/download</code> or <code>/audio</code> — no need to copy-paste the URL.</p>
+          </article>
+
+          <article id="guide-reminders" class="bento-card">
+            <span class="tag tag-yellow">Reminders &amp; Alarms</span>
+            <h3>Natural scheduling</h3>
+            <p>
+              Write times the way you normally talk. Add <strong>daily</strong>, <strong>weekly</strong>, or <strong>weekdays</strong> for recurring schedules, or say <strong>everyone</strong> to tag the whole group.
+            </p>
+            <div class="prompt-list">
+              <div class="prompt-row">
+                <code>/remind everyone standup every weekday at 9am</code>
+                <button type="button" class="copy-inline" data-copy="/remind everyone standup every weekday at 9am">Copy</button>
+              </div>
+              <div class="prompt-row">
+                <code>/alarm wake up for the flight tomorrow at 5:30am</code>
+                <button type="button" class="copy-inline" data-copy="/alarm wake up for the flight tomorrow at 5:30am">Copy</button>
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
+            <p class="card-note">Send <code>/stop</code> to dismiss a ringing alarm, or ask <code>Lucia, cancel reminder #2</code>.</p>
+          </article>
 
-      <!-- Birthdays -->
-      <section id="birthdays" class="doc-section">
-        <h2>Birthday Tracker</h2>
-        <p>
-          Save group birthdays once and Lucia's background scheduler automatically posts a birthday shoutout at <strong>9:00 AM</strong> in your configured timezone once per year.
-        </p>
-        <div class="code-block">
-          <pre><code>/birthdays add Sarah on March 14
-/birthdays
-Lucia, remove Sarah's birthday</code></pre>
-          <button type="button" class="copy-btn" aria-label="Copy birthday examples">Copy</button>
-        </div>
-      </section>
-
-      <!-- Deployment -->
-      <section id="deploy" class="doc-section">
-        <h2>VPS &amp; Docker Setup</h2>
-        <p>
-          Lucia compiles into a single static Go binary with zero CGO dependencies and ships with a multi-stage <code>Dockerfile</code> containing <code>yt-dlp</code> and <code>ffmpeg</code>.
-        </p>
-
-        <ol class="steps">
-          <li>
-            <strong>Configure environment variables</strong>
-            <div class="code-block">
-              <pre><code>cp .env.example .env
-nano .env   # Add ANTHROPIC_API_KEY and your TIMEZONE</code></pre>
-              <button type="button" class="copy-btn" aria-label="Copy step 1">Copy</button>
+          <article id="guide-summary" class="bento-card bento-tinted">
+            <span class="tag tag-blue">Catch-up &amp; Mentions</span>
+            <h3>Never scroll 200 messages</h3>
+            <p>
+              Coming back to a busy group? Ask Lucia for a bullet-point recap of what happened, or focus the summary on a specific topic.
+            </p>
+            <div class="prompt-list">
+              <div class="prompt-row">
+                <code>/summary</code>
+                <button type="button" class="copy-inline" data-copy="/summary">Copy</button>
+              </div>
+              <div class="prompt-row">
+                <code>Lucia, what did everyone decide about Saturday?</code>
+                <button type="button" class="copy-inline" data-copy="Lucia, what did everyone decide about Saturday?">Copy</button>
+              </div>
+              <div class="prompt-row">
+                <code>/everyone Dinner reservation is at 7:30pm</code>
+                <button type="button" class="copy-inline" data-copy="/everyone Dinner reservation is at 7:30pm">Copy</button>
+              </div>
             </div>
-          </li>
-          <li>
-            <strong>Build and start with Docker Compose</strong>
-            <div class="code-block">
-              <pre><code>docker compose up -d --build
-docker compose logs -f</code></pre>
-              <button type="button" class="copy-btn" aria-label="Copy step 2">Copy</button>
+          </article>
+
+          <article id="guide-lists" class="bento-card">
+            <span class="tag tag-blue">Shared Lists</span>
+            <h3>Keep group lists tidy</h3>
+            <p>
+              Create as many named lists as your group needs — groceries, movies to watch, packing checklists, or weekend tasks.
+            </p>
+            <div class="prompt-list">
+              <div class="prompt-row">
+                <code>/list add Oat milk and avocados to shopping</code>
+                <button type="button" class="copy-inline" data-copy="/list add Oat milk and avocados to shopping">Copy</button>
+              </div>
+              <div class="prompt-row">
+                <code>/list shopping</code>
+                <button type="button" class="copy-inline" data-copy="/list shopping">Copy</button>
+              </div>
+              <div class="prompt-row">
+                <code>Lucia, mark item #3 done</code>
+                <button type="button" class="copy-inline" data-copy="Lucia, mark item #3 done">Copy</button>
+              </div>
             </div>
-          </li>
-          <li>
-            <strong>Pair WhatsApp via QR code</strong>
-            <p>Scan the terminal QR code using <strong>WhatsApp → Linked Devices → Link a Device</strong>. Use a dedicated secondary phone number for the bot.</p>
-          </li>
-          <li>
-            <strong>Lock down to your group(s)</strong>
-            <p>Send <code>/groupid</code> in your WhatsApp group, paste the printed JID (e.g. <code>1203630xxxx@g.us</code>) into <code>ALLOWED_GROUPS</code> in <code>.env</code>, and restart with <code>docker compose up -d</code>.</p>
-          </li>
-        </ol>
+          </article>
 
-        <div class="callout">
-          <strong>VPS Tip — YouTube &amp; Instagram IP Blocks:</strong>
-          Cloud VPS IPs are sometimes rate-limited by YouTube or Instagram. If <code>yt-dlp</code> reports a bot check, export browser cookies to <code>./data/cookies.txt</code> and set <code>YTDLP_COOKIES_PATH=/app/data/cookies.txt</code> in <code>.env</code>. Rebuild periodically (<code>docker compose build --no-cache</code>) to keep <code>yt-dlp</code> updated.
+          <article id="guide-bills" class="bento-card bento-wide">
+            <div class="split-card-grid">
+              <div>
+                <span class="tag tag-blue">Split Bills</span>
+                <h3>Fair, exact expense splitting</h3>
+                <p>
+                  Log group costs in any currency. Lucia calculates simplified net balances so the fewest possible transfers settle everyone up.
+                </p>
+                <div class="prompt-list">
+                  <div class="prompt-row">
+                    <code>/split I paid $60 for pizza with Maya, Sam, Tunde</code>
+                    <button type="button" class="copy-inline" data-copy="/split I paid $60 for pizza with Maya, Sam, Tunde">Copy</button>
+                  </div>
+                  <div class="prompt-row">
+                    <code>/balances</code>
+                    <button type="button" class="copy-inline" data-copy="/balances">Copy</button>
+                  </div>
+                </div>
+              </div>
+              <div class="split-divider">
+                <span class="tag tag-red">Birthdays</span>
+                <h3>Never miss a birthday</h3>
+                <p>
+                  Save birthdays once and Lucia automatically posts a group shoutout at 9:00 AM every year.
+                </p>
+                <div class="prompt-list">
+                  <div class="prompt-row">
+                    <code>/birthdays add Sarah on March 14</code>
+                    <button type="button" class="copy-inline" data-copy="/birthdays add Sarah on March 14">Copy</button>
+                  </div>
+                  <div class="prompt-row">
+                    <code>/birthdays</code>
+                    <button type="button" class="copy-inline" data-copy="/birthdays">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Environment Variables -->
-      <section id="configuration" class="doc-section">
-        <h2>Environment Variables</h2>
-        <div tabindex="0" role="region" aria-labelledby="env-table-caption" class="table-wrapper">
-          <table class="env-table">
-            <caption id="env-table-caption">Lucia environment configuration</caption>
-            <thead>
-              <tr>
-                <th>Variable</th>
-                <th>Default</th>
-                <th>Description</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th><code>ANTHROPIC_API_KEY</code></th>
-                <td><em>Required</em></td>
-                <td>API key for Claude (or use generic <code>AI_API_KEY</code>).</td>
-              </tr>
-              <tr>
-                <th><code>AI_PROVIDER</code></th>
-                <td><code>claude</code></td>
-                <td>Active AI backend registered in <code>internal/ai/registry.go</code>.</td>
-              </tr>
-              <tr>
-                <th><code>AI_MODEL</code></th>
-                <td><code>claude-haiku-5-5</code></td>
-                <td>Fast, cost-effective default model (~$0.10/MTok input).</td>
-              </tr>
-              <tr>
-                <th><code>TIMEZONE</code></th>
-                <td><code>UTC</code></td>
-                <td>IANA timezone for reminders &amp; 9 AM birthdays (e.g. <code>Africa/Lagos</code>, <code>Europe/London</code>).</td>
-              </tr>
-              <tr>
-                <th><code>ALLOWED_GROUPS</code></th>
-                <td><em>Empty (all)</em></td>
-                <td>Comma-separated WhatsApp group JIDs permitted to use Lucia.</td>
-              </tr>
-              <tr>
-                <th><code>MAX_VIDEO_MB</code></th>
-                <td><code>50</code></td>
-                <td>Maximum download size cap in megabytes.</td>
-              </tr>
-              <tr>
-                <th><code>MAX_INLINE_VIDEO_MB</code></th>
-                <td><code>16</code></td>
-                <td>Files above this size are sent as WhatsApp documents.</td>
-              </tr>
-              <tr>
-                <th><code>YTDLP_COOKIES_PATH</code></th>
-                <td><em>Empty</em></td>
-                <td>Optional path to <code>cookies.txt</code> for VPS IP-block mitigation.</td>
-              </tr>
-              <tr>
-                <th><code>ALARM_MAX_NUDGES</code></th>
-                <td><code>3</code></td>
-                <td>How many times an alarm pings before auto-stopping.</td>
-              </tr>
-              <tr>
-                <th><code>ALARM_NUDGE_INTERVAL_MINUTES</code></th>
-                <td><code>2</code></td>
-                <td>Minutes between repeated alarm pings.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Architecture & AI Providers -->
-      <section id="architecture" class="doc-section">
-        <h2>Architecture &amp; Switching AI Providers</h2>
-        <p>
-          Lucia uses a two-path router: deterministic commands (<code>/download</code>, <code>/audio</code>, <code>/everyone</code>, <code>/stop</code>) execute directly in Go with zero LLM latency or cost, while natural-language requests flow through the tool-calling agent.
-        </p>
-
-        <div class="code-block">
-          <pre><code>WhatsApp Group Message (whatsmeow)
-        │
-        ▼  internal/bot/router.go
-  ├── /download, /audio ──► internal/downloader (yt-dlp + ffmpeg)
-  ├── /everyone, /stop  ──► direct WhatsApp / SQLite action
-  └── /remind, /summary, @Lucia ──► internal/agent (tool-calling loop)
-                                        │
-                                        ▼  internal/ai.Provider
-                                    Claude Haiku (or OpenAI / Gemini / Ollama)</code></pre>
-          <button type="button" class="copy-btn" aria-label="Copy architecture diagram">Copy</button>
+    <!-- FAQ Accordion -->
+    <section id="faq" class="section reveal">
+      <div class="container faq-container">
+        <div class="section-head">
+          <h2>Frequently asked questions</h2>
         </div>
 
-        <h3>Adding Another AI Provider</h3>
-        <p>Because the agent depends only on the small <code>ai.Provider</code> interface in <code>internal/ai/provider.go</code>, switching providers takes three steps:</p>
-        <ol>
-          <li>Implement <code>Name() string</code> and <code>Complete(ctx, ai.Request) (ai.Response, error)</code> in a new file (e.g. <code>internal/ai/gemini.go</code> or <code>openai.go</code>).</li>
-          <li>Register the provider name in <code>internal/ai/registry.go</code>.</li>
-          <li>Set <code>AI_PROVIDER</code> and <code>AI_API_KEY</code> in <code>.env</code> and restart.</li>
-        </ol>
-      </section>
+        <div class="accordion">
+          <details>
+            <summary>
+              <span>Does Lucia reply to every message in the group?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </summary>
+            <p>No. Lucia stays silent during normal conversation and only responds when you use a slash command (like <code>/download</code> or <code>/summary</code>), mention <code>@Lucia</code>, start a message with <code>Lucia, ...</code>, or reply directly to one of her messages.</p>
+          </details>
 
-      <footer class="site-footer">
-        <p>Lucia · Built with Go, <code>whatsmeow</code>, SQLite, <code>yt-dlp</code>, and Claude.</p>
-      </footer>
-    </main>
-  </div>
+          <details>
+            <summary>
+              <span>Why did my video arrive as a document instead of playing inline?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </summary>
+            <p>WhatsApp caps inline playable videos around 16 MB. Whenever a video or MP3 is larger than 16 MB (up to 50 MB), Lucia automatically sends it as a document so you still receive the full file without quality loss.</p>
+          </details>
+
+          <details>
+            <summary>
+              <span>What is the difference between a reminder and an alarm?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </summary>
+            <p>A reminder sends a single notification at the scheduled time. An alarm keeps pinging the chat every 2 minutes (up to 3 times) until someone dismisses it by sending <code>/stop</code>.</p>
+          </details>
+
+          <details>
+            <summary>
+              <span>How do I get help inside WhatsApp without opening this page?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </summary>
+            <p>Send <code>/help</code> for the full command overview, or <code>/help download</code>, <code>/help reminders</code>, <code>/help split</code>, <code>/help list</code>, or <code>/help summary</code> for specific examples. You can also just ask <code>Lucia, how do I use you?</code>.</p>
+          </details>
+
+          <details>
+            <summary>
+              <span>Which websites work with /download and /audio?</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </summary>
+            <p>YouTube, TikTok, X (Twitter), Facebook, Instagram, Reddit, Vimeo, SoundCloud, and over 1,000 other public media sites.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Lucia — WhatsApp Group Assistant</p>
+      <p class="footer-hint">Type <code>/help</code> in WhatsApp anytime.</p>
+    </div>
+  </footer>
 
   <!-- Native Search Modal Dialog -->
   <dialog id="search-dialog" closedby="any" aria-labelledby="search-title">
     <div class="search-modal">
-      <div class="search-header">
-        <h1 id="search-title" class="visually-hidden">Search Lucia Documentation</h1>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="search-input" placeholder="Search commands, features, env vars…" autocomplete="off" autofocus>
+      <div class="search-head">
+        <h1 id="search-title" class="visually-hidden">Search Lucia User Guide</h1>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+        <input type="search" id="search-input" placeholder="Search commands, examples, or FAQ…" autocomplete="off" autofocus>
         <form method="dialog">
-          <button type="submit" class="esc-btn" aria-label="Close search">Esc</button>
+          <button type="submit" class="esc-key" aria-label="Close search">Esc</button>
         </form>
       </div>
-      <ul class="search-results" id="search-results" role="listbox" aria-label="Search results"></ul>
+      <ul class="search-list" id="search-results" role="listbox" aria-label="Search results"></ul>
     </div>
   </dialog>
 </body>
