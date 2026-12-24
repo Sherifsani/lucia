@@ -658,6 +658,16 @@ code {
     font-weight: 600;
     color: var(--text-muted);
   }
+  .env-table td:nth-child(2)::before {
+    content: "Default: ";
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .env-table td:nth-child(3)::before {
+    content: "Purpose: ";
+    font-weight: 600;
+    color: var(--text-muted);
+  }
 }
 
 /* Bento Grid */
@@ -758,6 +768,41 @@ code {
 .copy-inline:hover {
   color: var(--text);
   border-color: var(--border-strong);
+}
+
+/* Self-Hosting Grid */
+.deploy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.deploy-step {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.deploy-step p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.deploy-step p:last-child {
+  margin-bottom: 0;
+}
+
+.env-block h3 {
+  margin: 0 0 14px;
+}
+
+.env-block .card-note {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
 }
 
 /* FAQ Accordion (no container boxes, hairline dividers only) */
@@ -957,7 +1002,8 @@ dialog::backdrop {
   .hero-grid,
   .three-col-strip,
   .bento,
-  .split-card-grid {
+  .split-card-grid,
+  .deploy-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }

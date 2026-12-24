@@ -31,6 +31,7 @@
         <a href="#how-it-works">Basics</a>
         <a href="#commands">Commands</a>
         <a href="#features">Guides</a>
+        <a href="#self-hosting">Self-hosting</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -353,6 +354,105 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Self-Hosting -->
+    <section id="self-hosting" class="section reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2>Self-hosting on a VPS</h2>
+          <p>Lucia compiles into a single static Go binary with zero CGO and ships with Docker, <code>yt-dlp</code>, and <code>ffmpeg</code> ready to run.</p>
+        </div>
+
+        <div class="deploy-grid">
+          <article class="deploy-step">
+            <span class="step-num">01</span>
+            <h3>Configure environment</h3>
+            <p>Copy the template and add your Anthropic API key and local timezone.</p>
+            <div class="prompt-row">
+              <code>cp .env.example .env &amp;&amp; nano .env</code>
+              <button type="button" class="copy-inline" data-copy="cp .env.example .env && nano .env">Copy</button>
+            </div>
+          </article>
+
+          <article class="deploy-step">
+            <span class="step-num">02</span>
+            <h3>Start with Docker Compose</h3>
+            <p>Builds the container and persists SQLite data in <code>./data</code>.</p>
+            <div class="prompt-row">
+              <code>docker compose up -d --build &amp;&amp; docker compose logs -f</code>
+              <button type="button" class="copy-inline" data-copy="docker compose up -d --build && docker compose logs -f">Copy</button>
+            </div>
+          </article>
+
+          <article class="deploy-step">
+            <span class="step-num">03</span>
+            <h3>Pair WhatsApp via QR</h3>
+            <p>Scan the terminal QR code in <strong>WhatsApp → Linked Devices → Link a Device</strong>. Use a dedicated secondary number for the bot.</p>
+          </article>
+
+          <article class="deploy-step">
+            <span class="step-num">04</span>
+            <h3>Lock down to your group</h3>
+            <p>Send <code>/groupid</code> in your WhatsApp group, paste the printed JID into <code>ALLOWED_GROUPS</code> in <code>.env</code>, and restart.</p>
+            <div class="prompt-row">
+              <code>docker compose up -d</code>
+              <button type="button" class="copy-inline" data-copy="docker compose up -d">Copy</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="env-block">
+          <h3>Key environment variables</h3>
+          <div tabindex="0" role="region" aria-labelledby="env-caption" class="table-wrapper">
+            <table class="cmd-table env-table">
+              <caption id="env-caption">Lucia environment variables</caption>
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Default</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th><code>ANTHROPIC_API_KEY</code></th>
+                  <td>Required</td>
+                  <td>Claude API key (or set generic <code>AI_API_KEY</code>).</td>
+                </tr>
+                <tr>
+                  <th><code>AI_PROVIDER</code> / <code>AI_MODEL</code></th>
+                  <td><code>claude</code> / <code>claude-haiku-5-5</code></td>
+                  <td>Active AI backend and model. Swap providers via <code>internal/ai/registry.go</code>.</td>
+                </tr>
+                <tr>
+                  <th><code>TIMEZONE</code></th>
+                  <td><code>UTC</code></td>
+                  <td>IANA timezone for reminders and 9 AM birthdays (e.g. <code>Africa/Lagos</code>, <code>Europe/London</code>).</td>
+                </tr>
+                <tr>
+                  <th><code>ALLOWED_GROUPS</code></th>
+                  <td>Empty (all)</td>
+                  <td>Comma-separated WhatsApp group JIDs permitted to use Lucia.</td>
+                </tr>
+                <tr>
+                  <th><code>MAX_VIDEO_MB</code> / <code>MAX_INLINE_VIDEO_MB</code></th>
+                  <td><code>50</code> / <code>16</code></td>
+                  <td>Max download size and inline playback threshold.</td>
+                </tr>
+                <tr>
+                  <th><code>YTDLP_COOKIES_PATH</code></th>
+                  <td>Empty</td>
+                  <td>Optional path to <code>cookies.txt</code> (e.g. <code>/app/data/cookies.txt</code>) if a VPS IP is rate-limited by YouTube or Instagram.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="card-note">
+            Switching AI providers: implement the <code>ai.Provider</code> interface in <code>internal/ai/</code>, register it in <code>registry.go</code>, and update <code>AI_PROVIDER</code> in <code>.env</code>.
+          </p>
         </div>
       </div>
     </section>

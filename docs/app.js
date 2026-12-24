@@ -169,6 +169,7 @@
     { title: '/summary & /everyone', desc: 'Catch up on missed messages and tag all group members', href: '#guide-summary' },
     { title: '/list', desc: 'Shared group lists for shopping, movies, and todos', href: '#guide-lists' },
     { title: '/split, /balances & /birthdays', desc: 'Split shared bills with simplified balances and 9 AM birthday shoutouts', href: '#guide-bills' },
+    { title: 'Self-hosting on a VPS', desc: 'Docker Compose setup, QR pairing, environment variables, and switching AI providers', href: '#self-hosting' },
     { title: 'Frequently asked questions', desc: 'Privacy, file size limits, alarms vs reminders, and in-chat help', href: '#faq' }
   ];
 
