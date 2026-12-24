@@ -13,6 +13,20 @@ A clean, lightweight WhatsApp group bot written in Go using [`whatsmeow`](https:
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    WA["WhatsApp Group\n(whatsmeow)"] --> Router["Message Router\ninternal/bot/router.go"]
+    Router -->|"/download, /audio"| DL["Media Downloader\nyt-dlp + ffmpeg"]
+    Router -->|"/everyone, /stop"| Direct["Instant Actions\nTag-all / Stop alarm"]
+    Router -->|"/remind, /summary, @Lucia"| Agent["Tool-Calling Agent\ninternal/agent"]
+    Agent --> AI["ai.Provider\nClaude Haiku / OpenAI / Gemini"]
+    Agent --> DB[("SQLite\nreminders.db · group.db")]
+    Sched["Background Scheduler\nAlarms · Birthdays · Repeats"] -.-> DB
+    Sched -.->|"scheduled delivery"| WA
+```
+
 ## Project Structure
 
 ```text

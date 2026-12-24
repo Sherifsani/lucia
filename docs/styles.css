@@ -805,6 +805,103 @@ code {
   color: var(--text-muted);
 }
 
+/* Vector Architecture Diagram */
+.arch-block {
+  margin-top: 52px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.arch-block h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.arch-intro {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+  max-width: 66ch;
+}
+
+.arch-canvas {
+  margin: 0;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.arch-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--border-strong);
+}
+
+.svg-dot {
+  fill: var(--border);
+}
+
+.svg-edges {
+  stroke: var(--border-strong);
+}
+
+.svg-edge-labels text {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  fill: var(--text-subtle);
+}
+
+.svg-node {
+  fill: var(--surface);
+  stroke: var(--border-strong);
+  stroke-width: 1.25;
+}
+
+.svg-node-strong {
+  fill: var(--surface-subtle);
+  stroke: var(--text);
+  stroke-width: 1.5;
+}
+
+.svg-node-dashed {
+  stroke-dasharray: 5 4;
+}
+
+.svg-node-title {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  fill: var(--text);
+}
+
+.svg-node-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  fill: var(--text-muted);
+}
+
+.svg-badge-green { fill: var(--pastel-green-bg); }
+.svg-badge-text-green { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; fill: var(--pastel-green-text); letter-spacing: 0.05em; }
+
+.svg-badge-blue { fill: var(--pastel-blue-bg); }
+.svg-badge-text-blue { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; fill: var(--pastel-blue-text); letter-spacing: 0.05em; }
+
+.svg-badge-yellow { fill: var(--pastel-yellow-bg); }
+.svg-badge-text-yellow { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; fill: var(--pastel-yellow-text); letter-spacing: 0.05em; }
+
+.svg-badge-neutral { fill: var(--surface); stroke: var(--border); stroke-width: 1; }
+.svg-badge-text-neutral { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; fill: var(--text); letter-spacing: 0.05em; }
+
+.arch-caption {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
 /* FAQ Accordion (no container boxes, hairline dividers only) */
 .faq-container {
   max-width: 760px;
